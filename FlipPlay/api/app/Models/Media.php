@@ -12,7 +12,7 @@ class Media extends Model
     protected $table = 'media';
 
     protected $fillable = [
-        'title', 'category', 'creator', 'year', 'studio', 'country', 'genre', 'total_volumes', 'duration_minutes', 'total_chapters'
+        'title', 'category', 'creator', 'year', 'studio', 'country', 'genre', 'total_volumes', 'duration_minutes', 'total_chapters', 'thumbnail_path'
     ];
 
     public function users()

@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(CreatorSeeder::class);
+
         $userA = User::create(['name' => 'Pengguna A', 'email' => 'a@example.com', 'password' => Hash::make('password')]);
         $userB = User::create(['name' => 'Pengguna B', 'email' => 'b@example.com', 'password' => Hash::make('password')]);
         $userC = User::create(['name' => 'Pengguna C', 'email' => 'c@example.com', 'password' => Hash::make('password')]);

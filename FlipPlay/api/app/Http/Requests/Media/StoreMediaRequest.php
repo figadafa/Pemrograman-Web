@@ -32,6 +32,7 @@ class StoreMediaRequest extends FormRequest
             'total_volumes' => 'nullable|integer|min:0',
             'duration_minutes' => 'nullable|integer|min:0',
             'total_chapters' => 'nullable|integer|min:0',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
         ];
     }
 
@@ -48,6 +49,9 @@ class StoreMediaRequest extends FormRequest
             'category.in' => 'Kategori harus salah satu dari: Anime, Drama, Manga, Light Novel',
             'creator.required' => 'Nama creator wajib diisi',
             'year.required' => 'Tahun wajib diisi',
+            'thumbnail.image' => 'Thumbnail harus berupa gambar.',
+            'thumbnail.mimes' => 'Thumbnail harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'thumbnail.max' => 'Ukuran thumbnail maksimal 10 MB.',
         ];
     }
 }

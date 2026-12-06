@@ -9,3 +9,10 @@ database/*.sqlite
 database/*.sqlite-journal
 
 .phpunit.result.cache
+
+/storage/app/public/thumbnails/
+tests/postman/fixtures/
+tests/postman/report.json
+.phpunit.result.cache
+
+/public/storage

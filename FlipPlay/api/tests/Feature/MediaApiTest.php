@@ -43,12 +43,28 @@ class MediaApiTest extends TestCase
             'year' => 2024
         ];
 
-        $response = $this->postJson('/api/media', $data);
+        $response = $this->withHeaders($this->bearer($this->makeUser('creator')))
+            ->postJson('/api/creator/media', $data);
 
         $response->assertStatus(201)
             ->assertJsonPath('data.title', 'New Anime');
 
         $this->assertDatabaseHas('media', ['title' => 'New Anime']);
+    }
+
+    public function test_store_fails_for_regular_user()
+    {
+        $data = [
+            'title' => 'User Anime',
+            'category' => 'Anime',
+            'creator' => 'Jane Doe',
+            'year' => 2024
+        ];
+
+        $response = $this->withHeaders($this->bearer($this->makeUser('user')))
+            ->postJson('/api/creator/media', $data);
+
+        $response->assertStatus(403);
     }
 
     public function test_store_fails_with_duplicate_title()
@@ -57,7 +73,8 @@ class MediaApiTest extends TestCase
 
         $data = ['title' => 'Duplicate', 'category' => 'Anime', 'creator' => 'Test', 'year' => 2020];
 
-        $response = $this->postJson('/api/media', $data);
+        $response = $this->withHeaders($this->bearer($this->makeUser('creator')))
+            ->postJson('/api/creator/media', $data);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['title']);
@@ -80,9 +97,10 @@ class MediaApiTest extends TestCase
     {
         $media = Media::factory()->create(['title' => 'Old Title']);
 
-        $response = $this->putJson("/api/media/{$media->id}", [
-            'title' => 'New Title'
-        ]);
+        $response = $this->withHeaders($this->bearer($this->makeUser('creator')))
+            ->putJson("/api/creator/media/{$media->id}", [
+                'title' => 'New Title'
+            ]);
 
         $response->assertStatus(200)
             ->assertJsonPath('data.title', 'New Title');
@@ -92,10 +110,11 @@ class MediaApiTest extends TestCase
     {
         $media = Media::factory()->create(['title' => 'Same Title']);
 
-        $response = $this->putJson("/api/media/{$media->id}", [
-            'title' => 'Same Title',
-            'category' => 'Drama'
-        ]);
+        $response = $this->withHeaders($this->bearer($this->makeUser('creator')))
+            ->putJson("/api/creator/media/{$media->id}", [
+                'title' => 'Same Title',
+                'category' => 'Drama'
+            ]);
 
         $response->assertStatus(200);
     }
@@ -104,7 +123,8 @@ class MediaApiTest extends TestCase
     {
         $media = Media::factory()->create();
 
-        $response = $this->deleteJson("/api/media/{$media->id}");
+        $response = $this->withHeaders($this->bearer($this->makeUser('creator')))
+            ->deleteJson("/api/creator/media/{$media->id}");
 
         $response->assertStatus(200);
         $this->assertDatabaseMissing('media', ['id' => $media->id]);
@@ -115,9 +135,10 @@ class MediaApiTest extends TestCase
         $user = User::factory()->create();
         $media = Media::factory()->create();
 
-        $response = $this->postJson("/api/users/{$user->id}/collection", [
-            'media_id' => $media->id
-        ]);
+        $response = $this->withHeaders($this->bearer($user))
+            ->postJson("/api/users/{$user->id}/collection", [
+                'media_id' => $media->id
+            ]);
 
         $response->assertStatus(201);
         $this->assertTrue($user->media()->where('media_id', $media->id)->exists());
@@ -129,9 +150,10 @@ class MediaApiTest extends TestCase
         $media = Media::factory()->create();
         $user->media()->attach($media->id);
 
-        $response = $this->postJson("/api/users/{$user->id}/collection", [
-            'media_id' => $media->id
-        ]);
+        $response = $this->withHeaders($this->bearer($user))
+            ->postJson("/api/users/{$user->id}/collection", [
+                'media_id' => $media->id
+            ]);
 
         $response->assertStatus(409);
     }
@@ -142,7 +164,8 @@ class MediaApiTest extends TestCase
         $media = Media::factory()->create();
         $user->media()->attach($media->id);
 
-        $response = $this->deleteJson("/api/users/{$user->id}/collection/{$media->id}");
+        $response = $this->withHeaders($this->bearer($user))
+            ->deleteJson("/api/users/{$user->id}/collection/{$media->id}");
 
         $response->assertStatus(200);
         $this->assertFalse($user->media()->where('media_id', $media->id)->exists());
