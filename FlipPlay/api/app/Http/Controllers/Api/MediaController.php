@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Http\Resources\MediaResource;
-use App\Http\Requests\StoreMediaRequest;
-use App\Http\Requests\UpdateMediaRequest;
+use App\Http\Requests\Media\StoreMediaRequest;
+use App\Http\Requests\Media\UpdateMediaRequest;
 use Illuminate\Http\Request;
 
 class MediaController extends Controller
@@ -15,7 +16,7 @@ class MediaController extends Controller
      */
     public function index(Request $request)
     {
-        $media = Media::search($request->query('search'))->paginate(10);
+        $media = Media::with('users')->search($request->query('search'))->paginate(10);
         return MediaResource::collection($media);
     }
 

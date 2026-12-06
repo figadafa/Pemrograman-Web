@@ -1,19 +1,13 @@
 <?php
 
-
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\MediaController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MediaController;
-use App\Http\Controllers\UserController;
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
 Route::apiResource('media', MediaController::class)
-    ->parameters(['media' => 'media']);
+    ->parameters(['media' => 'media'])
+    ->names('api.media');
 
-Route::get('users/{user}/collection', [UserController::class, 'collection']);
-Route::post('users/{user}/collection', [UserController::class, 'addToCollection']);
-Route::delete('users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
-
+Route::get('users/{user}/collection', [UserController::class, 'collection'])->name('api.collection.index');
+Route::post('users/{user}/collection', [UserController::class, 'addToCollection'])->name('api.collection.add');
+Route::delete('users/{user}/collection/{media}', [UserController::class, 'removeFromCollection'])->name('api.collection.remove');

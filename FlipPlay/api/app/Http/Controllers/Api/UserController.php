@@ -1,15 +1,24 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Media;
 use App\Http\Resources\UserResource;
-use App\Http\Requests\AddToCollectionRequest;
+use App\Http\Requests\Collection\AddToCollectionRequest;
+use App\Services\CollectionService;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    protected $collectionService;
+
+    public function __construct(CollectionService $collectionService)
+    {
+        $this->collectionService = $collectionService;
+    }
+
     public function collection(User $user)
     {
         $user->load('media');
@@ -20,22 +29,18 @@ class UserController extends Controller
     {
         $mediaId = $request->validated()['media_id'];
 
-        if ($user->media()->where('media.id', $mediaId)->exists()) {
+        if (!$this->collectionService->add($user, $mediaId)) {
             return response()->json(['message' => 'Media sudah ada di koleksi'], 409);
         }
-
-        $user->media()->attach($mediaId);
 
         return response()->json(['message' => 'Media berhasil ditambahkan ke koleksi'], 201);
     }
 
     public function removeFromCollection(User $user, Media $media)
     {
-        if (! $user->media()->where('media.id', $media->id)->exists()) {
+        if (!$this->collectionService->remove($user, $media)) {
             return response()->json(['message' => 'Media tidak ada di koleksi'], 404);
         }
-
-        $user->media()->detach($media->id);
 
         return response()->json(['message' => 'Media berhasil dihapus dari koleksi'], 200);
     }
