@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DETAIL MEDIA — FlipPlay</title>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-background text-on-background font-body flex flex-col">
+  <div id="app-header"></div>
+
+  <main class="w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-xl" style="max-width: 1040px;">
+
+    <a href="../katalog/Katalog.html" class="self-start inline-flex items-center bg-surface text-on-surface border-2 border-border px-gutter-md py-gutter-xs font-label text-label-lg uppercase transition-colors duration-state-change hover:bg-bauhaus-yellow">
+      Kembali ke Katalog
+    </a>
+
+    <section id="detail-loading" class="bg-surface border-2 border-border p-gutter-xl text-center">
+      <p class="font-headline text-headline-md uppercase">Memuat konten...</p>
+    </section>
+
+    <section id="detail-error" hidden role="alert" class="bg-surface border-2 border-bauhaus-blue p-gutter-xl flex flex-col items-start gap-gutter-md">
+      <h2 class="font-headline text-headline-md uppercase text-bauhaus-blue">Gagal memuat konten</h2>
+      <p id="detail-error-msg" class="font-body text-body-lg"></p>
+      <a href="../katalog/Katalog.html" class="bg-primary text-on-primary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase">Ke Katalog</a>
+    </section>
+
+    <div id="detail-content" hidden class="flex flex-col gap-gutter-xl">
+
+      <!-- Hero -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="md:col-span-7 bg-surface border-2 border-border">
+          <div id="detail-cover"></div>
+        </div>
+
+        <div class="md:col-span-5 bg-surface border-2 border-border p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div id="detail-badges" class="flex items-center gap-gutter-xs flex-wrap"></div>
+              <span id="detail-year" class="font-mono text-mono-sm tabular-nums"></span>
+            </div>
+            <h1 id="detail-title" class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight"></h1>
+            <p id="detail-sub" class="font-body text-body-lg"></p>
+
+            <dl id="detail-specs" class="grid grid-cols-2 gap-gutter-sm border-t-2 border-b-2 border-border py-gutter-md"></dl>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="detail-collect-btn" type="button" hidden
+              class="bg-primary text-on-primary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider cursor-pointer transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+              Tambah ke Koleksi
+            </button>
+            <a id="detail-collect-login" href="#" hidden
+              class="bg-secondary text-on-secondary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase text-center">
+              Masuk untuk menyimpan ke koleksi
+            </a>
+            <p id="detail-message" role="alert" hidden class="font-body text-body-md text-bauhaus-blue"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+        <div class="w-5 h-5 bg-bauhaus-yellow border-2 border-border"></div>
+        <div class="h-0.5 flex-1 bg-border"></div>
+        <div class="w-5 h-5 rounded-full bg-bauhaus-blue border-2 border-border"></div>
+      </div>
+
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+        <div class="md:col-span-8 bg-surface border-2 border-border p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md uppercase">Dikoleksi oleh</h2>
+          <ul id="detail-users-list" class="flex flex-col"></ul>
+          <p id="detail-users-empty" hidden class="font-body text-body-lg">Belum ada pengguna yang mengoleksi.</p>
+        </div>
+
+        <aside id="creator-panel" hidden class="md:col-span-4 bg-surface border-2 border-border p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg uppercase">Kelola Karya</h2>
+          <p class="font-body text-body-md">Perbarui metadata atau hapus entri media ini dari katalog FlipPlay.</p>
+          <a id="detail-edit-link" href="#"
+            class="w-full bg-secondary text-on-secondary border-2 border-border px-gutter-md py-gutter-sm font-label text-label-lg uppercase text-center">
+            Edit Media
+          </a>
+          <button id="detail-delete-btn" type="button"
+            class="w-full bg-destructive text-on-destructive border-2 border-border px-gutter-md py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+            Hapus Karya
+          </button>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="detail-media.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORM KONTEN — FlipPlay</title>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-background text-on-background font-body flex flex-col">
+  <div id="app-header"></div>
+
+  <main class="w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-lg" style="max-width: 1040px;">
+
+    <section class="flex items-center justify-between gap-gutter-md border-b-2 border-border pb-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="w-8 h-8 rounded-full bg-bauhaus-red border-2 border-border shrink-0" aria-hidden="true"></span>
+        <h1 id="form-title" class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight">TAMBAH KONTEN</h1>
+      </div>
+      <a href="../creator-studio/CreatorStudio.html" class="font-label text-label-lg uppercase underline decoration-2 underline-offset-4">Kembali</a>
+    </section>
+
+    <p id="form-success" role="status" hidden class="bg-bauhaus-yellow text-on-secondary border-2 border-border p-gutter-md font-label text-label-lg uppercase"></p>
+    <p id="form-general" role="alert" hidden class="bg-surface border-2 border-bauhaus-blue p-gutter-md font-body text-body-md text-bauhaus-blue"></p>
+
+    <form id="content-form" class="bg-surface border-2 border-border p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+
+      <label class="md:col-span-8 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Judul</span>
+        <input name="title" type="text" placeholder="Masukkan judul media"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+        <span id="err-judul" hidden class="font-body text-body-md text-bauhaus-blue"></span>
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Kategori</span>
+        <select name="category" class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+          <option value="">Pilih kategori...</option>
+          <option value="Anime">Anime</option>
+          <option value="Drama">Drama</option>
+          <option value="Manga">Manga</option>
+          <option value="Light Novel">Light Novel</option>
+        </select>
+        <span id="err-kategori" hidden class="font-body text-body-md text-bauhaus-blue"></span>
+      </label>
+
+      <label class="md:col-span-8 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Creator</span>
+        <input name="creator" type="text" placeholder="Nama pembuat atau penulis"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+        <span id="err-creator" hidden class="font-body text-body-md text-bauhaus-blue"></span>
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Tahun</span>
+        <input name="year" type="number" placeholder="2024"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+        <span id="err-tahun" hidden class="font-body text-body-md text-bauhaus-blue"></span>
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Studio (opsional)</span>
+        <input name="studio" type="text" placeholder="Contoh: Madhouse"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Negara (opsional)</span>
+        <input name="country" type="text" placeholder="Contoh: Jepang"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Genre (opsional)</span>
+        <input name="genre" type="text" placeholder="Contoh: Fiksi Ilmiah"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Jumlah volume (opsional)</span>
+        <input name="total_volumes" type="number" min="0" placeholder="0"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Durasi (menit) (opsional)</span>
+        <input name="duration_minutes" type="number" min="0" placeholder="0"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+      </label>
+
+      <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Jumlah chapter (opsional)</span>
+        <input name="total_chapters" type="number" min="0" placeholder="0"
+          class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+      </label>
+
+      <!-- Upload cover -->
+      <div class="md:col-span-12 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg uppercase">Cover atau gambar</span>
+        <div class="border-2 border-dashed border-border bg-background p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <button id="thumb-pick-btn" type="button"
+              class="w-fit bg-secondary text-on-secondary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+              Pilih file
+            </button>
+            <input id="thumb-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <span class="font-body text-body-md">JPG, PNG, atau WEBP, maks 10 MB</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <div id="thumb-preview" class="w-24 aspect-video border-2 border-border bg-surface flex items-center justify-center overflow-hidden">
+              <span class="w-6 h-6 rounded-full bg-surface-variant border-2 border-border"></span>
+            </div>
+            <span id="thumb-name" class="font-mono text-mono-sm">Belum ada file</span>
+          </div>
+        </div>
+        <span id="err-thumb" hidden class="font-body text-body-md text-bauhaus-blue"></span>
+      </div>
+
+      <div class="md:col-span-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-gutter-sm border-t-2 border-border pt-gutter-lg">
+        <a href="../creator-studio/CreatorStudio.html"
+          class="bg-secondary text-on-secondary border-2 border-border px-gutter-xl py-gutter-sm font-label text-label-lg uppercase text-center transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+          Batal
+        </a>
+        <button type="submit"
+          class="bg-primary text-on-primary border-2 border-border px-gutter-xl py-gutter-sm font-label text-label-lg uppercase cursor-pointer transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+          Simpan
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="form-konten.js"></script>
+</body>
+</html>

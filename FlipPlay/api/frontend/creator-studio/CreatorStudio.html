@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CREATOR STUDIO — FlipPlay</title>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-background text-on-background font-body flex flex-col">
+  <div id="app-header"></div>
+
+  <main class="w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-xl" style="max-width: 1040px;">
+
+    <section class="flex flex-wrap items-center justify-between gap-gutter-md border-b-2 border-border pb-gutter-lg">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="w-10 h-10 bg-bauhaus-blue border-2 border-border shrink-0" aria-hidden="true"></div>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight">CREATOR STUDIO</h1>
+        <span class="inline-flex items-center bg-secondary text-on-secondary border-2 border-border px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">Creator</span>
+      </div>
+      <a href="../form-konten/FormKonten.html"
+        class="bg-primary text-on-primary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+        Tambah Konten
+      </a>
+    </section>
+
+    <p id="cs-action-msg" role="alert" hidden class="bg-surface border-2 border-bauhaus-blue p-gutter-md font-body text-body-md text-bauhaus-blue"></p>
+
+    <section id="cs-loading" aria-live="polite" hidden class="bg-surface border-2 border-border p-gutter-xl flex flex-col items-center justify-center gap-gutter-md min-h-64">
+      <p class="font-headline text-headline-md uppercase">Memuat konten...</p>
+    </section>
+
+    <section id="cs-empty" hidden class="bg-surface border-2 border-border p-gutter-xl flex flex-col items-center justify-center gap-gutter-md min-h-64 text-center">
+      <p class="font-headline text-headline-md uppercase">Belum ada konten. Tambah konten pertama Anda.</p>
+    </section>
+
+    <section id="cs-error" hidden role="alert" class="bg-surface border-2 border-bauhaus-blue p-gutter-xl flex flex-col items-start gap-gutter-md">
+      <h2 class="font-headline text-headline-md uppercase text-bauhaus-blue">Gagal memuat konten</h2>
+      <p id="cs-error-msg" class="font-body text-body-lg"></p>
+      <button id="cs-retry-btn" type="button" class="bg-destructive text-on-destructive border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+        Coba Lagi
+      </button>
+    </section>
+
+    <section id="cs-list" aria-label="Daftar konten kreator" class="flex flex-col gap-gutter-md"></section>
+
+    <nav id="cs-pagination" aria-label="Navigasi halaman" hidden
+      class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md bg-surface border-2 border-border p-gutter-md"></nav>
+  </main>
+
+  <!-- Modal konfirmasi hapus -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md bg-surface border-2 border-border flex flex-col">
+      <div class="h-2 w-full bg-bauhaus-blue border-b-2 border-border" aria-hidden="true"></div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <h2 id="modal-title" class="font-body text-body-lg"></h2>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t-2 border-border">
+          <button id="modal-cancel" type="button"
+            class="flex-1 bg-secondary text-on-secondary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+            Batal
+          </button>
+          <button id="modal-confirm" type="button"
+            class="flex-1 bg-destructive text-on-destructive border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+            Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+  <script type="module" src="creator-studio.js"></script>
+</body>
+</html>

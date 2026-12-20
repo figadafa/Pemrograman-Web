@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KATALOG — FlipPlay</title>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-background text-on-background font-body flex flex-col">
+  <div id="app-header"></div>
+
+  <main class="w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-xl" style="max-width: 1040px;">
+
+    <section class="flex items-center gap-gutter-md border-b-2 border-border pb-gutter-lg">
+      <div class="flex items-end shrink-0" aria-hidden="true">
+        <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-bauhaus-red border-2 border-border"></div>
+        <div class="w-6 h-10 md:w-7 md:h-12 bg-bauhaus-yellow border-2 border-border -ml-2"></div>
+      </div>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight">KATALOG</h1>
+    </section>
+
+    <section class="bg-surface border-2 border-border p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+      <form id="search-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs flex-1">
+          <span class="font-label text-label-lg uppercase">Cari judul</span>
+          <input id="search-input" type="search" placeholder="Ketik judul anime, drama, manga, atau light novel..."
+            class="w-full bg-surface text-on-surface border-2 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0 focus:border-bauhaus-blue">
+        </label>
+        <button type="submit"
+          class="bg-primary text-on-primary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider cursor-pointer transition-colors duration-state-change hover:bg-on-surface hover:text-surface shrink-0">
+          Cari
+        </button>
+      </form>
+      <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t-2 border-border" id="category-filters">
+        <span class="font-label text-label-sm uppercase">Kategori:</span>
+        <button type="button" data-category="" class="category-filter-btn bg-bauhaus-yellow text-on-secondary border-2 border-border px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Semua</button>
+        <button type="button" data-category="Anime" class="category-filter-btn bg-surface text-on-surface border-2 border-border px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Anime</button>
+        <button type="button" data-category="Drama" class="category-filter-btn bg-surface text-on-surface border-2 border-border px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Drama</button>
+        <button type="button" data-category="Manga" class="category-filter-btn bg-surface text-on-surface border-2 border-border px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Manga</button>
+        <button type="button" data-category="Light Novel" class="category-filter-btn bg-surface text-on-surface border-2 border-border px-gutter-sm py-gutter-xs font-label text-label-sm uppercase cursor-pointer">Light Novel</button>
+      </div>
+    </section>
+
+    <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+      <div class="w-4 h-4 bg-bauhaus-blue border-2 border-border"></div>
+      <div class="h-0.5 flex-1 bg-border"></div>
+      <div class="w-4 h-4 rounded-full bg-bauhaus-red border-2 border-border"></div>
+    </div>
+
+    <section id="catalog-grid" aria-label="Daftar media" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"></section>
+
+    <nav id="catalog-pagination" aria-label="Navigasi halaman katalog"
+      class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md bg-surface border-2 border-border p-gutter-md"></nav>
+
+    <section id="catalog-loading" hidden aria-live="polite" class="bg-surface border-2 border-border p-gutter-xl flex flex-col items-center justify-center gap-gutter-md min-h-64">
+      <div class="flex items-center gap-gutter-md" aria-hidden="true">
+        <span class="w-8 h-8 rounded-full bg-bauhaus-red border-2 border-border animate-bounce"></span>
+        <span class="w-8 h-8 bg-bauhaus-yellow border-2 border-border animate-bounce" style="animation-delay: 120ms;"></span>
+        <span class="w-8 h-8 bg-bauhaus-blue border-2 border-border animate-bounce" style="animation-delay: 240ms;"></span>
+      </div>
+      <p class="font-headline text-headline-md uppercase">Memuat konten...</p>
+    </section>
+
+    <section id="catalog-empty" hidden class="bg-surface border-2 border-border p-gutter-xl flex flex-col items-center justify-center gap-gutter-md min-h-64 text-center">
+      <p class="font-headline text-headline-md uppercase">Belum ada konten.</p>
+      <button id="reset-search-btn" type="button"
+        class="bg-secondary text-on-secondary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+        Tampilkan Semua
+      </button>
+    </section>
+
+    <section id="catalog-error" hidden role="alert" class="bg-surface border-2 border-bauhaus-blue p-gutter-xl flex flex-col items-start gap-gutter-md">
+      <h2 class="font-headline text-headline-md uppercase text-bauhaus-blue">Gagal memuat konten</h2>
+      <p id="catalog-error-msg" class="font-body text-body-lg"></p>
+      <button id="retry-btn" type="button"
+        class="bg-destructive text-on-destructive border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase cursor-pointer">
+        Coba Lagi
+      </button>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="katalog.js"></script>
+</body>
+</html>

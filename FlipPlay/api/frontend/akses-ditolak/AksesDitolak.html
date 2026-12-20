@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKSES DITOLAK — FlipPlay</title>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-background text-on-background font-body flex flex-col">
+  <div id="app-header"></div>
+
+  <main class="w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex items-center justify-center" style="max-width: 1040px;">
+    <section class="w-full max-w-lg bg-surface border-2 border-border p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+      <svg viewBox="0 0 128 128" class="w-32 h-32" aria-hidden="true">
+        <polygon points="64,8 120,116 8,116" fill="#1D3C8C" stroke="#000000" stroke-width="4"></polygon>
+        <circle cx="64" cy="82" r="14" fill="#F7B538" stroke="#000000" stroke-width="4"></circle>
+      </svg>
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight">AKSES DITOLAK</h1>
+        <p class="font-body text-body-lg">Halaman ini hanya untuk creator.</p>
+      </div>
+      <a href="/frontend/katalog/Katalog.html"
+        class="inline-flex items-center justify-center min-h-11 bg-primary text-on-primary border-2 border-border px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+        Ke Katalog
+      </a>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module">
+    import { renderLayout } from '../js/layout.js';
+    renderLayout({ active: '' });
+  </script>
+</body>
+</html>

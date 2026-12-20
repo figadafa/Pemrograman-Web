@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOGIN — FlipPlay</title>
+  <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-background font-body flex flex-col">
+  <div id="app-header"></div>
+
+  <main class="w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex flex-col justify-center gap-gutter-lg" style="max-width: 1040px;">
+
+    <div id="login-banner" hidden role="alert" class="bg-bauhaus-yellow text-on-secondary border-2 border-border p-gutter-md font-label text-label-lg uppercase"></div>
+
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-stretch">
+
+      <div class="md:col-span-5 bg-bauhaus-blue border-2 border-border p-gutter-xl flex flex-col justify-between gap-gutter-lg text-on-destructive">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+            <div class="w-10 h-10 rounded-full bg-bauhaus-yellow border-2 border-border"></div>
+            <div class="w-10 h-10 bg-bauhaus-red border-2 border-border"></div>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight">MASUK</h1>
+          <p class="font-body text-body-lg">Akses perpustakaan digital Anime, Drama, Manga, dan Light Novel Anda di FlipPlay.</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 bg-surface border-2 border-border p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <p id="login-error" role="alert" hidden class="bg-surface border-2 border-bauhaus-blue p-gutter-md font-body text-body-md text-bauhaus-blue"></p>
+
+        <form id="login-form" class="flex flex-col gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg uppercase">Email</span>
+            <div class="flex items-center bg-surface border-2 border-border focus-within:border-bauhaus-blue">
+              <span class="pl-gutter-md flex items-center" aria-hidden="true"><span class="material-symbols-outlined text-title-lg">mail</span></span>
+              <input name="email" type="email" required placeholder="nama@flipplay.id" autocomplete="email"
+                class="w-full bg-transparent text-on-surface border-0 rounded-none px-gutter-sm py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg uppercase">Kata Sandi</span>
+            <div class="flex items-center bg-surface border-2 border-border focus-within:border-bauhaus-blue">
+              <span class="pl-gutter-md flex items-center" aria-hidden="true"><span class="material-symbols-outlined text-title-lg">lock</span></span>
+              <input id="login-password" name="password" type="password" required placeholder="Masukkan kata sandi" autocomplete="current-password"
+                class="w-full bg-transparent text-on-surface border-0 rounded-none px-gutter-sm py-gutter-sm font-body text-body-lg focus:outline-none focus:ring-0">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" class="px-gutter-md flex items-center cursor-pointer">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-xs">
+            <button id="login-btn" type="submit"
+              class="flex-1 bg-primary text-on-primary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider cursor-pointer transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+              Masuk ke FlipPlay
+            </button>
+            <a href="../register/Register.html"
+              class="bg-secondary text-on-secondary border-2 border-border px-gutter-lg py-gutter-sm font-label text-label-lg uppercase text-center transition-colors duration-state-change hover:bg-on-surface hover:text-surface">
+              Daftar Akun
+            </a>
+          </div>
+        </form>
+
+        <div class="border-t-2 border-border pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-md">Ingin melihat katalog terlebih dahulu?</span>
+          <a href="../katalog/Katalog.html" class="font-label text-label-lg uppercase underline decoration-2 underline-offset-4">Buka Katalog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="login.js"></script>
+</body>
+</html>
