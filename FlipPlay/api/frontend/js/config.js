@@ -1,13 +1,16 @@
 // Satu tempat untuk alamat backend dan halaman. Ubah di sini jika alamat berubah.
 export const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
-// Path absolut dari root Live Server (folder FlipPlay).
+// Folder frontend dihitung dari lokasi file ini, jadi tidak tergantung root Live Server.
+const FRONTEND_ROOT = new URL('../', import.meta.url).pathname;
+
 export const PAGES = {
-  katalog: '/frontend/katalog/Katalog.html',
-  detail: '/frontend/detail-media/DetailMedia.html',
-  login: '/frontend/login/Login.html',
-  register: '/frontend/register/Register.html',
-  creator: '/frontend/creator-studio/CreatorStudio.html',
-  formKonten: '/frontend/form-konten/FormKonten.html',
-  forbidden: '/frontend/akses-ditolak/AksesDitolak.html',
+  katalog: `${FRONTEND_ROOT}katalog/Katalog.html`,
+  koleksi: `${FRONTEND_ROOT}koleksi/Koleksi.html`,
+  detail: `${FRONTEND_ROOT}detail-media/DetailMedia.html`,
+  login: `${FRONTEND_ROOT}login/Login.html`,
+  register: `${FRONTEND_ROOT}register/Register.html`,
+  creator: `${FRONTEND_ROOT}creator-studio/CreatorStudio.html`,
+  formKonten: `${FRONTEND_ROOT}form-konten/FormKonten.html`,
+  forbidden: `${FRONTEND_ROOT}akses-ditolak/AksesDitolak.html`,
 };

@@ -21,6 +21,7 @@ const HEADER = `
     </a>
     <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
       <a id="nav-katalog" href="${PAGES.katalog}">Katalog</a>
+      <a id="nav-koleksi" href="${PAGES.koleksi}" hidden>Koleksi Saya</a>
       <a id="nav-creator" href="${PAGES.creator}" hidden>Creator Studio</a>
       <span id="nav-role" hidden></span>
       <a id="nav-login" href="${PAGES.login}">Login</a>
@@ -50,6 +51,8 @@ export function renderLayout({ active = '' } = {}) {
   const role = getRole();
 
   $('nav-katalog').className = active === 'katalog' ? NAV_ACTIVE : NAV_IDLE;
+  $('nav-koleksi').className = active === 'koleksi' ? NAV_ACTIVE : NAV_IDLE;
+  $('nav-koleksi').hidden = !loggedIn;
   $('nav-creator').className = active === 'creator' ? NAV_ACTIVE : NAV_IDLE;
   $('nav-creator').hidden = !isCreator();
 
@@ -74,3 +77,4 @@ async function logout() {
   clearSession();
   location.href = PAGES.katalog;
 }
+
