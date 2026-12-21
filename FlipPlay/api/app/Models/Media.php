@@ -26,4 +26,10 @@ class Media extends Model
             $query->where('title', 'like', "%{$keyword}%");
         });
     }
+    public function scopeCategory($query, ?string $category)
+{
+    return $query->when($category, function ($query, $category) {
+        $query->where('category', $category);
+    });
+}
 }

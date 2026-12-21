@@ -10,13 +10,18 @@ use Illuminate\Http\Request;
 class MediaController extends Controller
 {
     public function index(Request $request)
-    {
-        $media = Media::with('users')
-            ->search($request->query('search'))
-            ->paginate(10);
+{
+    $request->validate([
+        'category' => 'nullable|in:Anime,Drama,Manga,Light Novel',
+    ]);
 
-        return MediaResource::collection($media);
-    }
+    $media = Media::with('users')
+        ->search($request->query('search'))
+        ->category($request->query('category'))
+        ->paginate(10);
+
+    return MediaResource::collection($media);
+}
 
     public function show(Media $media)
     {

@@ -34,6 +34,34 @@ class MediaApiTest extends TestCase
             ->assertJsonPath('data.0.title', 'Target Media');
     }
 
+    public function test_index_can_filter_by_category()
+    {
+        Media::factory()->create(['category' => 'Anime']);
+        Media::factory()->create(['category' => 'Manga']);
+
+        $this->getJson('/api/media?category=Manga')
+            ->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.category', 'Manga');
+    }
+
+    public function test_index_without_category_returns_all_categories()
+    {
+        Media::factory()->create(['category' => 'Anime']);
+        Media::factory()->create(['category' => 'Manga']);
+
+        $this->getJson('/api/media?category=')
+            ->assertStatus(200)
+            ->assertJsonCount(2, 'data');
+    }
+
+    public function test_index_rejects_unknown_category()
+    {
+        $this->getJson('/api/media?category=Film')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['category']);
+    }
+
     public function test_store_creates_new_media()
     {
         $data = [
